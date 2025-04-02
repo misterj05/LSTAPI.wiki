@@ -4,7 +4,7 @@ We provide the signals
 * hour_has_passed
 * day_has_passed
 
-if you want to for example run something every hour/minute or count how many hours/minutes have passed then run something.
+if you want to for example run something every hour/minute or count how many hours/minutes have passed then run something. The signal also passes the mode agnostic time variable along with signal emission, meaning you don't have to use check_time() on every emission of one of these, just take in the time variable that is passed to your function.
 
 * time_has_jumped
 
