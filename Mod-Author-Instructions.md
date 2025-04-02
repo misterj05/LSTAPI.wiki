@@ -4,7 +4,7 @@ We provide the signals
 * hour_has_passed
 * day_has_passed
 
-if you want to for example run something every hour/minute or count how many hours/minutes have passed then run something.
+If you want to for example run something every hour/minute or count how many hours/minutes have passed then run something.
 
 These signals pass a mode agnostic time variable along with signal emission, meaning you don't have to use check_time() on every emission of one of these, just take in the time variable that is passed to your function.
 
@@ -16,7 +16,9 @@ This signal passes a mode agnostic time variable so you don't have to run check_
 
 * config_has_updated
 
-for when your mod depends on a specific LSTAPI user setting, you can listen for this and update your mod's state to the new config. This is provided so you don't have to depend on TackleBox yourself which is usually required for this functionality.
+For when your mod depends on a specific LSTAPI user setting, you can listen for this and update your mod's state to the new config. This is provided so you don't have to depend on TackleBox yourself which is usually required for this functionality.
+
+This signal passes the newly updated config so you don't have to re-fetch the config on emission, just take in the config variable that is passed to your function and do whatever with it, update it in that function or call an existing function that takes in a config and updates your mod according to it.
 
 ## Functions
 check_time() returns a dictionary of either the real life time or the in-game time (Default) depending on the users LSTAPI config. When you write your logic with check_time() it will be agnostic to either real time or LSTAPI's in-game time.
