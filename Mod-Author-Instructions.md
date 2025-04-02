@@ -4,11 +4,15 @@ We provide the signals
 * hour_has_passed
 * day_has_passed
 
-if you want to for example run something every hour/minute or count how many hours/minutes have passed then run something. The signal also passes the mode agnostic time variable along with signal emission, meaning you don't have to use check_time() on every emission of one of these, just take in the time variable that is passed to your function.
+if you want to for example run something every hour/minute or count how many hours/minutes have passed then run something.
+
+These signals pass a mode agnostic time variable along with signal emission, meaning you don't have to use check_time() on every emission of one of these, just take in the time variable that is passed to your function.
 
 * time_has_jumped
 
 This will be useful for the future multiplayer integration, time_has_jumped will be emitted whenever anything relating to time needs to be synced instantly instead of on the next hour/minute tick. Joining a multiplayer lobby, once the time var is synced to the player, time_has_jumped will be emitted, telling you to update your mod's world-state/features to match the currently reflected time as it likely just changed/jumped beyond the normal amount and your mod needs to be re-synced to it.
+
+This signal passes a mode agnostic time variable so you don't have to run check_time() on every emission, just take in the time variable that is passed to your function.
 
 * config_has_updated
 
