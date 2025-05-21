@@ -8,6 +8,10 @@ If you want to for example run something every hour/minute or count how many hou
 
 These signals pass a mode agnostic time variable along with signal emission, meaning you don't have to use check_time() on every emission of one of these, just take in the time variable that is passed to your function.
 
+* second_has_passed
+
+This is provided but isn't encouraged for performance reasons, only use it if you REALLY need it and if you do use it, be very mindful of performance as in the case of in-game time, it's running very frequently.
+
 * time_has_jumped
 
 This will be useful for the future multiplayer integration, time_has_jumped will be emitted whenever anything relating to time needs to be synced instantly instead of on the next hour/minute tick. Joining a multiplayer lobby, once the time var is synced to the player, time_has_jumped will be emitted, telling you to update your mod's world-state/features to match the currently reflected time as it likely just changed/jumped beyond the normal amount and your mod needs to be re-synced to it.
@@ -23,7 +27,7 @@ This signal passes the newly updated config so you don't have to re-fetch the co
 ## Functions
 check_time() returns a dictionary of either the real life time or the in-game time (Default) depending on the users LSTAPI config. When you write your logic with check_time() it will be agnostic to either real time or LSTAPI's in-game time.
 
-get_hour() and get_minute(), for those who don't like using dictionaries you can grab the hour and minute as ints and write your logic with an int instead of a dictionary.
+get_hour(), get_minute() and get_second(), for those who don't like using dictionaries you can grab the hour, minute or second as ints and write your logic with an int instead of a dictionary.
 
 You shouldn't use seconds in your logic, it's only provided for API compatibility between real time and in-game time. If you really need the in-game second length you can grab the user's LSTAPI config and divide their in_game_minute_length_in_seconds setting by 60.
 
