@@ -29,8 +29,6 @@ check_time() returns a dictionary of either the real life time or the in-game ti
 
 get_hour(), get_minute() and get_second(), for those who don't like using dictionaries you can grab the hour, minute or second as ints and write your logic with an int instead of a dictionary.
 
-You shouldn't use seconds in your logic, it's only provided for API compatibility between real time and in-game time. If you really need the in-game second length you can grab the user's LSTAPI config and divide their in_game_minute_length_in_seconds setting by 60.
-
 ## Examples
 
 If you want a more real world example check out [LonelyStars](https://github.com/misterj05/LonelyStars).
